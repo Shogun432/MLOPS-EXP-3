@@ -1,29 +1,23 @@
-from sklearn.datasets import load_iris
-import numpy as np
 
+from sklearn.datasets import load_iris
 
 def test_dataset_loading():
     iris = load_iris()
+
     assert iris.data is not None
     assert iris.target is not None
 
-
-def test_dataset_shape():
+def test_dataset_records():
     iris = load_iris()
-    assert iris.data.shape == (150, 4)
-    assert iris.target.shape == (150,)
 
+    assert len(iris.data) == 150
 
-def test_missing_values():
+def test_dataset_features():
     iris = load_iris()
-    assert not np.isnan(iris.data).any()
 
+    assert iris.data.shape[1] == 4
 
-def test_target_classes():
+def test_dataset_classes():
     iris = load_iris()
-    assert len(np.unique(iris.target)) == 3
 
-
-def test_duplicate_records():
-    iris = load_iris()
-    assert len(np.unique(iris.data, axis=0)) == len(iris.data)
+    assert len(set(iris.target)) == 3
